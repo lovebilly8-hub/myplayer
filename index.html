@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CBR TV – Custom IPTV Player &amp; Control Panel for Android TV</title>
+    <meta
+      name="description"
+      content="Your own IPTV player for Android TV, Fire TV, phone, Windows, Mac & Linux with a full web control panel and AI-powered playlist editor. Try a demo."
+    />
+    <meta
+      name="keywords"
+      content="IPTV player, IPTV player Android TV, IPTV player Fire TV, Xtream Codes player, M3U player, custom IPTV app, white label IPTV app, IPTV control panel, IPTV editor, EPG editor, IPTV demo"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="author" content="CBR TV" />
+    <meta name="theme-color" content="#0b0d11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CBR TV" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CBR TV – Custom IPTV Player &amp; Control Panel for Android TV" />
+    <meta
+      property="og:description"
+      content="Your own IPTV player for Android TV, Fire TV, phone, Windows, Mac & Linux with a full web control panel and AI-powered playlist editor. Try a demo."
+    />
+    <meta property="og:image" content="/assets/aistudio/og-image_c0893085.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CBR TV – IPTV player and control panel dashboard" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CBR TV – Custom IPTV Player &amp; Control Panel for Android TV" />
+    <meta
+      name="twitter:description"
+      content="Your own IPTV player for Android TV, Fire TV, phone, Windows, Mac & Linux with a full web control panel and AI-powered playlist editor. Try a demo."
+    />
+    <meta name="twitter:image" content="/assets/aistudio/og-image_c0893085.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/aistudio/favicon-32_386d8494.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/aistudio/favicon-192_9bb3a37d.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/apple-touch-icon_0ab40446.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cbrtv-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark !== false;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://cbrtvplayer.com/#org",
+            "name": "CBR TV",
+            "url": "https://cbrtvplayer.com/",
+            "logo": "https://cbrtvplayer.com/favicon-192.png",
+            "sameAs": ["https://discord.com/invite/QyNQRYwJj3"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "telephone": "+447731454811",
+              "url": "https://cbrtvplayer.com/contact.html",
+              "availableLanguage": "English"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://cbrtvplayer.com/#website",
+            "url": "https://cbrtvplayer.com/",
+            "name": "CBR TV",
+            "publisher": { "@id": "https://cbrtvplayer.com/#org" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://cbrtvplayer.com/#player",
+            "name": "CBR TV IPTV Player",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Android, Android TV, Fire OS, Windows, macOS, Linux, Web",
+            "description": "White-label IPTV player with Xtream Codes and M3U support, live TV, movies, series, EPG, favourites and recording, managed remotely with a web control panel.",
+            "url": "https://cbrtvplayer.com/",
+            "publisher": { "@id": "https://cbrtvplayer.com/#org" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#f8f9fb] text-slate-900 dark:bg-[#0b0d11] dark:text-slate-100 antialiased selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

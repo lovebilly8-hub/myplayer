@@ -1,0 +1,16 @@
+{
+  "name": "CBR TV",
+  "short_name": "CBR TV",
+  "description": "IPTV player, control panel and editor",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#0b0d11",
+  "theme_color": "#0b0d11",
+  "icons": [
+    {
+      "src": "/assets/aistudio/favicon-192_9bb3a37d.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

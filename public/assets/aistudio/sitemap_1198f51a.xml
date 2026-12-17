@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://cbrtvplayer.com/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <image:image><image:loc>https://cbrtvplayer.com/og-image.png</image:loc><image:title>CBR TV IPTV player and control panel</image:title></image:image></url>
+  <url><loc>https://cbrtvplayer.com/editor.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://cbrtvplayer.com/og-editor.png</image:loc><image:title>CBR TV IPTV editor</image:title></image:image></url>
+  <url><loc>https://cbrtvplayer.com/contact.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
