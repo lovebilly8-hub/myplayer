@@ -14,7 +14,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'channels',
     label: 'Channels',
     title: 'Fast, fluid, hard to break',
-    image: '/img/ed-basic.webp',
+    image: 'img/ed-basic.webp',
     description:
       'Open a category, tick what you need and edit. Search, filters and your position are remembered when you switch editors.',
     bullets: [
@@ -28,7 +28,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'epg',
     label: 'TV guide (EPG)',
     title: 'EPG made easy',
-    image: '/img/ed-epg.webp',
+    image: 'img/ed-epg.webp',
     description:
       'XMLTV guides per country, matched to channels automatically – even US local stations by their call letters.',
     bullets: [
@@ -42,7 +42,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'logos',
     label: 'Logos',
     title: 'The logo studio',
-    image: '/img/ed-logo.webp',
+    image: 'img/ed-logo.webp',
     description:
       'Logos from your EPG guides and online libraries, set in bulk and never re-compressed.',
     bullets: [
@@ -56,7 +56,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'movies',
     label: 'Movies',
     title: 'Movies & covers',
-    image: '/img/ed-cover.webp',
+    image: 'img/ed-cover.webp',
     description:
       'Edit every movie, set covers and ratings, and fill in the information automatically.',
     bullets: [
@@ -70,7 +70,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'tmdb',
     label: 'TMDB info',
     title: 'TMDB movie & series info',
-    image: '/img/ed-movieinfo.webp',
+    image: 'img/ed-movieinfo.webp',
     description:
       'Posters, backgrounds, plot, cast, genre and episode details. You choose exactly what gets applied.',
     bullets: [
@@ -84,7 +84,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'series',
     label: 'Series',
     title: 'Seasons & episodes',
-    image: '/img/ed-series.webp',
+    image: 'img/ed-series.webp',
     description: 'A big, clear Seasons & Episodes page with full episode editing.',
     bullets: [
       'Edit episodes – name, URL and more',
@@ -97,7 +97,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     id: 'categories',
     label: 'Categories',
     title: 'Category editor',
-    image: '/img/ed-cat.webp',
+    image: 'img/ed-cat.webp',
     description:
       'Providers send hundreds of categories. Sort, rename, hide, merge and delete them without ever opening a stream.',
     bullets: [
@@ -151,21 +151,21 @@ export function AiSubScreenshots() {
       title: 'Proposals you control',
       desc: 'Approve one by one, or all at once.',
       url: 'editor.yourdomain.com/ai-proposals',
-      img: '/img/ed-ai_approved.webp',
+      img: 'img/ed-ai_approved.webp',
       alt: 'AI proposals approved',
     },
     {
       title: 'Detailed rules for every playlist',
       desc: 'What the AI may do, approval mode, countries to keep, protected categories, your own instructions.',
       url: 'editor.yourdomain.com/ai-rules',
-      img: '/img/ed-ai_plcfg.webp',
+      img: 'img/ed-ai_plcfg.webp',
       alt: 'Rules per playlist',
     },
     {
       title: 'Connect in a minute',
       desc: 'Pick a provider, load the models, paste the key, test the connection.',
       url: 'editor.yourdomain.com/ai-connect',
-      img: '/img/ed-ai_conn.webp',
+      img: 'img/ed-ai_conn.webp',
       alt: 'AI connection',
     },
   ];
@@ -200,42 +200,42 @@ export function OneClickToolsSection() {
       title: 'Automatic EPG search',
       desc: 'Smart station match, several guides, close matches on request.',
       url: 'editor.yourdomain.com/tools/epg',
-      img: '/img/ed-m_epgauto.webp',
+      img: 'img/ed-m_epgauto.webp',
       alt: 'Automatic EPG search',
     },
     {
       title: 'Automatic logo search',
       desc: 'Logos from your guides and online libraries.',
       url: 'editor.yourdomain.com/tools/logos',
-      img: '/img/ed-m_logoauto.webp',
+      img: 'img/ed-m_logoauto.webp',
       alt: 'Automatic logo search',
     },
     {
       title: 'Name optimizer',
       desc: 'Remove country prefixes, symbols and quality tags in one go.',
       url: 'editor.yourdomain.com/tools/optimize',
-      img: '/img/ed-m_optimize.webp',
+      img: 'img/ed-m_optimize.webp',
       alt: 'Automatic name optimizer',
     },
     {
       title: 'TMDB info',
       desc: 'Posters, plot and ratings for movies and series.',
       url: 'editor.yourdomain.com/tools/tmdb',
-      img: '/img/ed-m_tmdb.webp',
+      img: 'img/ed-m_tmdb.webp',
       alt: 'Automatic TMDB info',
     },
     {
       title: 'EPG sources',
       desc: 'Add XMLTV links (.xml or .xml.gz) with automatic country flags and scheduled updates.',
       url: 'editor.yourdomain.com/epg-sources',
-      img: '/img/ed-epgsrc.webp',
+      img: 'img/ed-epgsrc.webp',
       alt: 'EPG sources',
     },
     {
       title: 'Playlist settings',
       desc: 'Provider line, guides, refresh schedule and backup in one page.',
       url: 'editor.yourdomain.com/playlist-settings',
-      img: '/img/ed-m_playlist.webp',
+      img: 'img/ed-m_playlist.webp',
       alt: 'Playlist settings',
     },
   ];
@@ -282,7 +282,7 @@ export function CustomersAndProxiesScreens() {
         <div className="lg:col-span-7">
           <BrowserFrame url="editor.yourdomain.com/customers">
             <img
-              src="/img/ed-users.webp"
+              src="img/ed-users.webp"
               alt="Customer management"
               width={1600}
               height={1000}
@@ -298,7 +298,7 @@ export function CustomersAndProxiesScreens() {
         <div className="lg:col-span-7 order-2 lg:order-1">
           <BrowserFrame url="editor.yourdomain.com/monitor">
             <img
-              src="/img/ed-monitor.webp"
+              src="img/ed-monitor.webp"
               alt="Stream monitor"
               width={1600}
               height={1000}
@@ -330,7 +330,7 @@ export function CustomersAndProxiesScreens() {
         <div className="lg:col-span-7">
           <BrowserFrame url="editor.yourdomain.com/playlists">
             <img
-              src="/img/ed-playlists.webp"
+              src="img/ed-playlists.webp"
               alt="Playlist manager"
               width={1600}
               height={1000}
@@ -346,7 +346,7 @@ export function CustomersAndProxiesScreens() {
         <figure className="space-y-3">
           <BrowserFrame url="editor.yourdomain.com/proxies">
             <img
-              src="/img/ed-proxies.webp"
+              src="img/ed-proxies.webp"
               alt="Proxy servers"
               width={1600}
               height={1000}
@@ -365,7 +365,7 @@ export function CustomersAndProxiesScreens() {
         <figure className="space-y-3">
           <BrowserFrame url="editor.yourdomain.com/settings">
             <img
-              src="/img/ed-settings.webp"
+              src="img/ed-settings.webp"
               alt="Editor settings"
               width={1600}
               height={1000}

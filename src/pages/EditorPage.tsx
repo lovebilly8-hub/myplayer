@@ -159,7 +159,7 @@ export default function EditorPage() {
           <div className="pt-6 text-left">
             <BrowserFrame url="editor.yourdomain.com/channels">
               <img
-                src="/img/ed-basic.webp"
+                src="img/ed-basic.webp"
                 alt="CBR TV Editor channel editor"
                 width={1600}
                 height={1000}
@@ -256,7 +256,7 @@ export default function EditorPage() {
             <div className="lg:col-span-7">
               <BrowserFrame url="editor.yourdomain.com/ai-chat">
                 <img
-                  src="/img/ed-ai_chat.webp"
+                  src="img/ed-ai_chat.webp"
                   alt="AI assistant chat"
                   width={1600}
                   height={1311}
@@ -283,7 +283,7 @@ export default function EditorPage() {
           <div className="lg:col-span-6 order-2 lg:order-1">
             <BrowserFrame url="editor.yourdomain.com/smart-aed">
               <img
-                src="/img/ed-aed.webp"
+                src="img/ed-aed.webp"
                 alt="Smart AED event guide"
                 width={1600}
                 height={1000}
@@ -353,7 +353,7 @@ export default function EditorPage() {
             <div className="lg:col-span-7">
               <BrowserFrame url="editor.yourdomain.com/stream-checker">
                 <img
-                  src="/img/ed-ck_page.webp"
+                  src="img/ed-ck_page.webp"
                   alt="Stream checker setup"
                   width={1600}
                   height={1111}
@@ -368,7 +368,7 @@ export default function EditorPage() {
             <div className="lg:col-span-7 order-2 lg:order-1">
               <BrowserFrame url="editor.yourdomain.com/stream-checker/results">
                 <img
-                  src="/img/ed-ck_results.webp"
+                  src="img/ed-ck_results.webp"
                   alt="Stream checker results"
                   width={1600}
                   height={1111}

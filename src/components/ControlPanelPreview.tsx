@@ -28,7 +28,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'dashboard',
     title: 'Dashboard',
     subtitle: 'Live overview',
-    image: '/img/panel-dashboard.webp',
+    image: 'img/panel-dashboard.webp',
     description:
       'Devices online, pending approvals, blocked and expired accounts, who is watching what right now, app-version spread and recent activity.',
     bullets: [
@@ -41,7 +41,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'devices',
     title: 'Devices',
     subtitle: 'Every install, one list',
-    image: '/img/panel-devices.webp',
+    image: 'img/panel-devices.webp',
     description:
       'Search by username, name, ID or model. Filter by status, select many and approve, block, move to a group, assign a playlist or send a command in one click.',
     bullets: [
@@ -54,7 +54,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'device-overview',
     title: 'Device details',
     subtitle: 'Full control of one device',
-    image: '/img/panel-device-overview.webp',
+    image: 'img/panel-device-overview.webp',
     description:
       'Group, playlist, expiry date, a message shown to the user, internal notes – and the exact account the device is using, with show / copy buttons.',
     bullets: [
@@ -67,7 +67,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'device-settings',
     title: 'Device settings',
     subtitle: 'Override only what you need',
-    image: '/img/panel-device-settings.webp',
+    image: 'img/panel-device-settings.webp',
     description:
       'Tick a setting to override it for this device; unticked ones show the value inherited from its group or the global default.',
     bullets: [
@@ -80,7 +80,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'groups',
     title: 'Groups',
     subtitle: 'Manage customers in batches',
-    image: '/img/panel-groups.webp',
+    image: 'img/panel-groups.webp',
     description:
       'Each group has its own overrides, playlist and login. A single change reaches every device in it.',
     bullets: [
@@ -93,7 +93,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'content-live',
     title: 'Channels',
     subtitle: 'Order and hide categories',
-    image: '/img/panel-content-live.webp',
+    image: 'img/panel-content-live.webp',
     description:
       'Drag Live TV categories into your order, delete (hide) the ones you don’t want, sort A–Z or delete empty ones. The provider is never changed.',
     bullets: [
@@ -106,7 +106,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'settings',
     title: 'Default settings',
     subtitle: '39 settings, 9 sections',
-    image: '/img/panel-settings.webp',
+    image: 'img/panel-settings.webp',
     description:
       'The global baseline for all devices: player, network, playlist & guide, recording, features, metadata, appearance, parental and app control.',
     bullets: [
@@ -119,7 +119,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'playlists',
     title: 'Playlists',
     subtitle: 'Xtream & M3U sources',
-    image: '/img/panel-playlists.webp',
+    image: 'img/panel-playlists.webp',
     description:
       'Store provider logins in one place and hand them to devices, groups or everyone. Test any playlist’s status, expiry date and connection count.',
     bullets: [
@@ -132,7 +132,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'epg',
     title: 'TV guide (EPG)',
     subtitle: 'Add extra guide sources',
-    image: '/img/panel-epg.webp',
+    image: 'img/panel-epg.webp',
     description:
       'Attach XMLTV links with a name, priority and time shift and choose who receives each. Check links for channels, programmes and freshness.',
     bullets: [
@@ -145,7 +145,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'broadcast',
     title: 'Broadcast',
     subtitle: 'Message or command many devices',
-    image: '/img/panel-broadcast.webp',
+    image: 'img/panel-broadcast.webp',
     description:
       'Send a command or message to everyone, a group or hand-picked devices.',
     bullets: [
@@ -158,7 +158,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'activity',
     title: 'Activity',
     subtitle: 'Audit log',
-    image: '/img/panel-activity.webp',
+    image: 'img/panel-activity.webp',
     description:
       'Every login, device registration and admin action with time, who and target – a complete history.',
     bullets: [
@@ -171,7 +171,7 @@ export const PANEL_SCREENS: PanelScreenInfo[] = [
     id: 'account',
     title: 'Account',
     subtitle: 'Secure admin access',
-    image: '/img/panel-account.webp',
+    image: 'img/panel-account.webp',
     description:
       'Change the admin username and password. Sessions use signed HttpOnly cookies with rate-limited sign-in.',
     bullets: [
