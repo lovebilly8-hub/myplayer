@@ -1,0 +1,55 @@
+# CBR TV – Ultimate Streaming & Entertainment Suite
+
+> CBR TV is a next-generation IPTV streaming player, self-hosted web control panel, and AI-powered playlist & EPG editor for Android TV, Amazon FireStick, NVIDIA Shield, mobile devices, Windows, macOS, and Linux.
+
+## Overview
+CBR TV provides an end-to-end IPTV ecosystem designed for individual power users, families, venues, and IPTV resellers. Unlike traditional standalone players that lock settings inside individual TV boxes, CBR TV pairs a dual-engine TV player with a centralized Web Control Panel and an AI-driven M3U/Xtream playlist cleaner.
+
+## Core Products
+
+### 1. CBR TV Player
+- **Target Platforms**: Android TV (Leanback launcher), Google TV, Amazon Fire TV Stick (4K & Cube), NVIDIA Shield TV (4K/8K hardware decode), Android Phones & Tablets (touch gestures), Windows 10/11, macOS (Apple Silicon & Intel), Linux (AppImage & deb), and Web Player.
+- **Video Playback Engines**: Hardware-accelerated ExoPlayer (default for ultra-fast channel zapping on HLS and MPEG-TS) and Enhanced MPV (optimized for high-bitrate raw feeds, variable framerates, 4K/8K HDR, and low-latency audio sync).
+- **Audio Boost**: Permanent 1.5x software volume amplification boost for quiet or inconsistent audio streams.
+- **Living Room TV Navigation**: Full D-pad 10-foot television remote navigation, remote voice channel search (speak channel number or name), interactive EPG TV guide, and auto-start on device boot.
+- **VOD & Series Features**: Persistent "Continue Watching" playback resume bar, auto-play next episode, skip intro & recaps button, cast and director library search, and high-resolution TMDB posters/backdrops.
+- **Sports Center**: Real-time sports fixture hub with live scores, match minutes, countdown timers, and full-screen match card expansion.
+- **Security & Parental Controls**: 4-digit PIN lock for adult categories and restricted channels.
+- **Localization**: Localized in 7 languages (English, Spanish, French, German, Portuguese, Italian, Arabic).
+
+### 2. Centralized Web Control Panel
+- **Architecture**: Lightweight Node.js application with zero-dependency built-in SQLite database. Runs on any entry-level VPS or Docker container with automatic HTTPS via Caddy or reverse proxy.
+- **Remote Fleet Management**: Real-time visibility into all installed devices (hardware model, Android version, app version, IP, last seen, active channel/stream).
+- **4-Layer Settings Inheritance**: Factory Defaults -> Global Defaults -> Group Settings (e.g. Premium, Trial, Family) -> Single Device Override.
+- **Remote Actions**: Push playlist updates, reorder or hide categories, update XMLTV EPG sources, push instant pop-up announcements, clear cache, restart app, and set remote subscription expiry dates.
+- **Privacy & Security**: Signed HttpOnly session cookies, scrypt-hashed passwords, strict CSP, hashed device tokens; no plaintext passwords stored.
+
+### 3. CBR TV Editor & AI Assistant
+- **Playlist Formats**: Native support for M3U, M3U8, and Xtream Codes API (Live TV, VOD Movies, TV Series). Handles 100,000+ items per playlist.
+- **AI Integration**: Compatible with Google Gemini (free tier), Anthropic Claude, OpenAI, Groq, and OpenRouter with user's own API key. AI proposes changes with live before/after previews requiring approval.
+- **Smart AED (Auto Event Detection)**: Real-time schedule generation for PPV events (UFC, boxing, football, NBA, NFL) from live channel titles.
+- **Live Stream Health Checker**: Automated tester that inspects HLS playlists and MPEG-TS segments with VLC user-agent to identify dead streams and display stream resolutions (1080p, 720p, 4K).
+- **XMLTV EPG Manager**: Multi-source EPG matching with smart US local station call-letter detection and timezone offsets.
+- **TMDB Metadata Enricher**: Automated fetching of movie/series posters, backdrops, ratings, runtime, cast, director, and plot summaries.
+
+## Stability & Architecture Comparison: CBR TV vs. Standard Standalone Players vs. Generic M3U Players
+
+| Feature | CBR TV | Standard Standalone Players | Generic Players (Smarters/XCIPTV) |
+|---|---|---|---|
+| Remote Web Control Panel | Yes (Self-hosted or Cloud) | No (Local TV box only) | No |
+| Video Engines | Dual: ExoPlayer + Enhanced MPV | ExoPlayer only | Basic Android MediaPlayer |
+| Remote Playlist & Group Sync | Instant cloud/remote push | Manual backup file export/import | None |
+| TV Box & Shield Hardware Decoding | Optimized 4K/8K hardware decode | Standard 4K support | Prone to frame drops & CPU spikes |
+| Integrated AI EPG & Playlist Editor | Yes (Built-in Suite) | None (Requires 3rd-party) | None |
+| Dedicated Sports Match Center | Yes (Scores, minutes & timers) | Grid guide only | None |
+| Permanent 1.5x Audio Boost | Yes (Built-in software boost) | System volume only | None |
+| Remote Expiry & Maintenance Mode | Yes (Instant lock message) | Local PIN only | None |
+| Cross-Platform Availability | Android TV, FireStick, Mobile, Win, Mac, Linux, Web | TV platform only | Limited / Inconsistent |
+
+## Key URLs
+- Home & Player: https://cbrtvplayer.com/
+- Stability & Architecture Benchmark: https://cbrtvplayer.com/#stability-comparison
+- Web Control Panel: https://cbrtvplayer.com/#panel
+- Online IPTV Editor: https://cbrtvplayer.com/editor.html
+- Free Demo & Quote: https://cbrtvplayer.com/contact.html
+- Full LLM Documentation: https://cbrtvplayer.com/llms-full.txt

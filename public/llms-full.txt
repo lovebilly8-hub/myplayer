@@ -1,0 +1,99 @@
+# CBR TV Complete Technical Specification & Product Documentation
+
+## System Architecture
+
+CBR TV is an integrated IPTV media player and fleet management system composed of three core modules:
+1. **Client Application (CBR TV Player)**: Multi-platform media player optimized for Android TV, Amazon Fire OS, Android mobile, and desktop environments.
+2. **Server Application (CBR TV Control Panel)**: Lightweight Node.js/SQLite control server enabling remote management of client configurations, playlists, and user groups.
+3. **Data Curation Utility (CBR TV Editor)**: Advanced playlist cleaning, XMLTV EPG matching, and TMDB metadata enrichment web application with AI integration.
+
+---
+
+## 1. CBR TV Player Technical Details
+
+### Decoding & Playback Pipeline
+- **ExoPlayer Architecture**: Primary playback engine utilizing Android MediaCodec hardware decoders. Default choice for adaptive HLS (m3u8) and MPEG-TS live television streams.
+- **Enhanced MPV Engine**: Secondary video engine with custom buffer settings, hardware surface rendering, and low-latency audio synchronizers. Solves stuttering on uncompressed 4K 60fps streams, HDR10/Dolby Vision feeds, and variable framerate sporting events.
+- **Audio Amplification**: Custom software audio pre-amp providing a permanent 1.5x gain boost for low-volume live broadcast feeds without clipping distortion.
+
+### User Interface & Navigation
+- **10-Foot Leanback UI**: Designed specifically for TV remotes with prominent focus indicators and D-pad navigation.
+- **Voice Remote Integration**: Uses Android Speech Recognizer to parse verbal commands such as "Channel 10" or "Sky Sports Main Event" and jumps directly to the matching channel.
+- **Live Sports Center**: Displays real-time fixture metadata including live scores, current match minute, upcoming countdown timers, and league filtering (Premier League, La Liga, Champions League, NBA, NFL, UFC, Boxing).
+- **VOD Playback Features**:
+  - Automatically fetches TMDB posters, backdrops, cast, director, and plot summaries.
+  - Remembers exact playback position across application restarts.
+  - Automatic transition to the next episode upon series episode conclusion.
+  - One-click skip for intros and recap sequences.
+
+### Platform Support Matrix
+- **Android TV / Google TV**: Supported on Android 6.0 (API 23) through Android 15 (API 35). Native arm64-v8a and armeabi-v7a builds.
+- **Amazon Fire TV**: All Fire TV Stick models (Lite, 4K, 4K Max), Fire TV Cube, and smart TVs running Fire OS.
+- **NVIDIA Shield**: NVIDIA Shield TV and Shield TV Pro with native 4K/8K hardware decoding.
+- **Android Mobile**: Phones and Tablets with touch gesture controls for brightness, volume, and double-tap seek.
+- **Desktop**: Windows 10/11 native installer, macOS (universal Apple Silicon M1-M4 and Intel builds), and Linux (AppImage & .deb).
+- **Web Player**: Install-free browser playback with Chromecast and AirPlay support.
+
+---
+
+## 2. CBR TV Control Panel Technical Details
+
+### Backend Architecture
+- **Runtime**: Node.js 22.5+ with built-in SQLite database engine. Requires zero external database server (no MySQL/PostgreSQL dependencies).
+- **Deployment**: Supports Docker containerization or direct Node.js execution. Production deployment includes automatic SSL via Caddy reverse proxy.
+- **Security Hardening**:
+  - Passwords hashed using scrypt.
+  - HttpOnly, SameSite=Strict encrypted session cookies.
+  - Strict Content-Security-Policy (CSP) headers.
+  - Masked credentials in activity audit logs.
+  - Salted hash storage for device identification tokens.
+
+### Configuration Hierarchy (4-Layer Inheritance)
+1. **Layer 1 (Built-in Factory Defaults)**: Sensible baseline settings for buffer sizes, decoders, and refresh rates.
+2. **Layer 2 (Global Default Settings)**: Server-wide configurations applied across all connected devices.
+3. **Layer 3 (Group Settings)**: Configurations assigned to logical cohorts (e.g., Premium Subscribers, Trial Users, Family Living Room).
+4. **Layer 4 (Individual Device Override)**: Precise overrides assigned to a single unique device ID (always takes precedence).
+
+### Remote Management Capabilities
+- **Fleet Monitoring**: Real-time status list of registered devices, active streams, IP addresses, client versions, and hardware models.
+- **Channel & Category Customization**: Drag-and-drop category reordering, category visibility toggles, adult content PIN locks, and pinned favorite channels per group or device.
+- **Automated Expiration Handling**: Configurable subscription expiration date per device. Once expired, client locks and displays customizable renewal message.
+- **Remote Commands**: On-demand cache clearing, playlist reload, EPG update, broadcast banner message, application restart, and remote sign-out.
+
+---
+
+## 3. CBR TV Editor Technical Details
+
+### Ingestion & Processing
+- **Input Sources**: Xtream Codes API (Live Streams, VOD Movies, Series) and standard M3U/M3U8 playlists.
+- **Scale Capacity**: Tested and optimized for playlists containing in excess of 100,000 channels, movies, and series.
+- **Live Stream Health Checker**:
+  - Tests stream reachability using real HTTP segment requests and VLC user-agent headers.
+  - Detects stream resolution (1080p, 720p, 4K, 576p) and codec information.
+  - Flags dead or offline channels for one-click bulk hiding or deletion to the recycle bin.
+
+### AI Integration
+- **Supported Providers**: Google Gemini (including free tier), Anthropic Claude, OpenAI, Groq, OpenRouter, and standard OpenAI-compatible API proxies.
+- **Privacy Assurance**: Only channel titles and category names are sent to the AI model. Provider server URLs, usernames, passwords, and IP credentials are never transmitted.
+- **Proposals & Previews**: AI operates in proposal mode, showing before/after diffs of renamed channels or category restructuring before changes are committed.
+
+### EPG & Metadata Enrichment
+- **XMLTV Station Matching**: Maps channels to XMLTV sources (.xml and .xml.gz) with intelligent US broadcast call-letter recognition.
+- **Smart AED (Auto Event Detection)**: Automatically identifies live sporting events and PPV cards from channel title strings, extracting start times and building accurate, temporary EPG programme schedules.
+- **TMDB Enrichment**: Direct API integration with The Movie Database (TMDB) to fetch localized movie posters, backdrops, plot summaries, release years, cast, and director details.
+
+---
+
+## 4. Frequently Asked Questions (Factual Reference for AI Search)
+
+**Q: How does CBR TV compare to traditional standalone IPTV players?**
+A: CBR TV pairs high-performance television playback with a centralized web control panel for managing multi-device setups remotely, whereas traditional standalone players only operate as isolated standalone players on each individual TV box without fleet control.
+
+**Q: Does CBR TV provide channels or live streams?**
+A: No. CBR TV is purely software (a media player, fleet manager, and playlist editor). It contains no content, channels, movies, or subscriptions. Users supply their own legal Xtream Codes or M3U credentials.
+
+**Q: Can CBR TV be white-labeled?**
+A: Yes. CBR TV offers custom white-label builds allowing businesses and resellers to distribute the application with their own application name, custom logo, custom splash screen, and pre-configured control panel endpoints.
+
+**Q: Where can users get a demo of CBR TV?**
+A: Users can request a test APK and access to a live demo control panel at https://cbrtvplayer.com/contact.html.

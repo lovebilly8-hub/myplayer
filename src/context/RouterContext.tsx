@@ -47,25 +47,29 @@ function parseLocation(): { page: RoutePage; search: string; hash: string } {
   return { page: '404', search, hash };
 }
 
-const PAGE_META: Record<RoutePage, { title: string; description: string }> = {
+const PAGE_META: Record<RoutePage, { title: string; description: string; canonical: string }> = {
   home: {
-    title: 'CBR TV – Custom IPTV Player & Control Panel for Android TV',
+    title: 'CBR TV – Best IPTV Player & Control Panel for Android TV, FireStick & NVIDIA Shield',
     description:
-      'Your own IPTV player for Android TV, Fire TV, phone, Windows, Mac & Linux with a full web control panel and AI-powered playlist editor. Try a demo.',
+      'The most stable IPTV player for Android TV, FireStick, NVIDIA Shield, Phones & Tablets. Features M3U & Xtream Codes support, remote web control panel, and AI playlist & EPG editor.',
+    canonical: 'https://cbrtvplayer.com/',
   },
   editor: {
-    title: 'IPTV Editor: M3U & Xtream Playlist, EPG Editor, AI | CBR TV',
+    title: 'IPTV Editor: Best Online M3U Playlist Editor, XMLTV EPG Manager & Live Stream Checker | CBR TV',
     description:
-      'Online IPTV editor for M3U and Xtream playlists: clean channels, add EPG, logos and TMDB info, check dead streams and let the AI assistant help. Try a demo.',
+      'The #1 online IPTV editor for M3U and Xtream playlists. Clean 100,000+ channels, match XMLTV EPG guides, enrich TMDB metadata, and detect dead streams with AI.',
+    canonical: 'https://cbrtvplayer.com/editor',
   },
   contact: {
-    title: 'Request a Demo or Quote | CBR TV IPTV Player & Editor',
+    title: 'Request a Free Demo or Quote | CBR TV IPTV Player, Control Panel & Editor',
     description:
-      'Ask for a free demo or a quote for the CBR TV IPTV player, control panel and editor. Message us on WhatsApp, Telegram or Discord.',
+      'Test the CBR TV APK on your TV Box, FireStick, Phone or Tablet alongside our live Web Control Panel. Contact our team via WhatsApp, Telegram, or Discord.',
+    canonical: 'https://cbrtvplayer.com/contact',
   },
   '404': {
-    title: 'Page not found | CBR TV',
+    title: 'Page Not Found | CBR TV IPTV Player & Editor',
     description: 'The requested page could not be found on CBR TV.',
+    canonical: 'https://cbrtvplayer.com/',
   },
 };
 
@@ -85,6 +89,21 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', meta.description);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', meta.canonical);
+
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', meta.canonical);
+    const ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) ogTitleEl.setAttribute('content', meta.title);
+    const ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
   }, [loc.page]);
 
   useEffect(() => {

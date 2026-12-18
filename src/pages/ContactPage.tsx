@@ -35,7 +35,7 @@ const TOPICS: { key: TopicKey; label: string; template: string }[] = [
   },
 ];
 
-const DEVICE_OPTIONS = ['Android TV', 'Fire TV / Firestick', 'Phone / tablet', 'Windows', 'Mac', 'Linux'];
+const DEVICE_OPTIONS = ['Android TV', 'Fire TV / FireStick', 'Phones & Tablets', 'Windows', 'Mac', 'Linux'];
 
 export default function ContactPage() {
   const { search, navigate } = useRouter();

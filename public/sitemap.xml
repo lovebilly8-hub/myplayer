@@ -1,20 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Homepage: IPTV Player, Control Panel & Playlist Editor -->
   <url>
     <loc>https://cbrtvplayer.com/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://cbrtvplayer.com/assets/aistudio/og-image_c0893085.png</image:loc>
+      <image:title>CBR TV – Best IPTV Player &amp; Control Panel</image:title>
+      <image:caption>CBR TV 10-foot TV interface and self-hosted web control panel dashboard</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cbrtvplayer.com/img/tv-home.webp</image:loc>
+      <image:title>CBR TV Android TV Home Screen</image:title>
+      <image:caption>Leanback television interface for FireStick, TV Box, and NVIDIA Shield</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cbrtvplayer.com/img/cp-dashboard.webp</image:loc>
+      <image:title>CBR TV Fleet Control Panel Dashboard</image:title>
+      <image:caption>Centralized device and playlist management web console</image:caption>
+    </image:image>
   </url>
+
+  <!-- IPTV Editor: M3U, XMLTV EPG, TMDB & Stream Checker (Clean URL) -->
   <url>
-    <loc>https://cbrtvplayer.com/editor.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://cbrtvplayer.com/editor</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://cbrtvplayer.com/img/ed-basic.webp</image:loc>
+      <image:title>CBR TV Online IPTV &amp; M3U Editor</image:title>
+      <image:caption>Clean channels, match XMLTV EPG, and enrich TMDB metadata</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cbrtvplayer.com/img/ed-ai_chat.webp</image:loc>
+      <image:title>AI Playlist Assistant</image:title>
+      <image:caption>Chat with IPTV playlists using Gemini, Claude and OpenAI</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cbrtvplayer.com/img/ed-ck_results.webp</image:loc>
+      <image:title>IPTV Live Stream Health Checker</image:title>
+      <image:caption>Detect offline streams and remove dead channels in one click</image:caption>
+    </image:image>
   </url>
+
+  <!-- Contact & Demo Request (Clean URL) -->
+  <url>
+    <loc>https://cbrtvplayer.com/contact</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Direct HTML Aliases for compatibility -->
+  <url>
+    <loc>https://cbrtvplayer.com/editor.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <url>
     <loc>https://cbrtvplayer.com/contact.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

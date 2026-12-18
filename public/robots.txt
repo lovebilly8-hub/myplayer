@@ -1,4 +1,35 @@
 User-agent: *
 Allow: /
 
+# Welcome AI Search Engines & Web Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
 Sitemap: https://cbrtvplayer.com/sitemap.xml
+# LLMs.txt documentation for AI agents and generative search engines
+# See: https://cbrtvplayer.com/llms.txt
+# Full: https://cbrtvplayer.com/llms-full.txt

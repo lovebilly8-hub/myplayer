@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Bell,
   Check,
+  CheckCircle2,
   Clock,
   Cpu,
   Film,
@@ -16,6 +17,7 @@ import {
   Lock,
   Maximize2,
   Mic,
+  Minus,
   Monitor,
   Moon,
   PictureInPicture2,
@@ -33,6 +35,7 @@ import {
   Users,
   Wand2,
   X,
+  Zap,
 } from 'lucide-react';
 import { ControlPanelMockup, PANEL_SCREENS } from '../components/ControlPanelPreview';
 import { FaqAccordion, FaqItem } from '../components/FaqAccordion';
@@ -47,24 +50,81 @@ import { CONTACT } from '../config/contact';
 import { useRouter } from '../context/RouterContext';
 
 const PLAYER_FEATURES = [
-  { icon: Tv, title: 'Live TV', desc: 'Browse channels by category, zap quickly with the remote and keep a history of the channels you watched.' },
-  { icon: Film, title: 'Movies (VOD)', desc: 'Poster browsing, details and trailers, with "Resume at…" so viewers pick up where they stopped.' },
-  { icon: Play, title: 'Series', desc: 'Seasons and episodes, continue watching, and optional auto-play of the next episode.' },
-  { icon: Radio, title: 'TV Guide (EPG)', desc: 'Full programme guide from the provider’s XMLTV plus extra guide links you add from the panel.' },
-  { icon: Star, title: 'Favourites', desc: 'Per-user favourites for channels, movies and series – and the panel can pin favourites on every device.' },
-  { icon: History, title: 'Continue watching', desc: 'A home-screen row that brings viewers straight back to what they were watching.' },
-  { icon: Mic, title: 'Search & voice search', desc: 'Global search across live, movies, series and the TV guide – speak into the remote to search.' },
-  { icon: Trophy, title: 'Match Center', desc: 'Live sports scores and fixtures, with the leagues you choose. No API key needed.' },
-  { icon: Activity, title: 'Recording', desc: 'Record a programme to the device with start/stop padding. Can be switched off per customer.' },
-  { icon: Bell, title: 'Reminders', desc: 'Set a reminder on any programme and get a notification before it starts.' },
-  { icon: PictureInPicture2, title: 'Mini player', desc: 'Keep watching in a small window while you browse the rest of the app.' },
-  { icon: Subtitles, title: 'Subtitles & audio', desc: 'Choose subtitle and audio tracks in the player and load subtitles when a stream offers them.' },
-  { icon: Cpu, title: 'Three video engines', desc: 'ExoPlayer, Enhanced (mpv with FFmpeg) or the built-in Android player – switch per device if one misbehaves.' },
-  { icon: Ratio, title: 'Picture shape', desc: 'Fit, fill, 16:9, 4:3 and zoom – with a configurable default.' },
-  { icon: Moon, title: 'Sleep timer', desc: 'Stop playback automatically after a set time, with a default you can set remotely.' },
-  { icon: Lock, title: 'Parental control', desc: 'PIN-protected categories so adult content stays locked.' },
-  { icon: Globe, title: 'Proxy / relay', desc: 'Built-in relay option for viewers whose ISP blocks the provider.' },
-  { icon: HardDrive, title: 'In-app updates', desc: 'The app offers new versions itself and installs them from your download link.' },
+  {
+    icon: Tv,
+    title: 'Live TV & ExoPlayer / MPV',
+    desc: 'Immersive live streaming with hardware-accelerated ExoPlayer and enhanced MPV engines for buffer-free playback of live channels.',
+  },
+  {
+    icon: Radio,
+    title: 'Interactive 10-Foot EPG',
+    desc: 'Browse current and upcoming programme schedules seamlessly with quick-jump channels and category filtering.',
+  },
+  {
+    icon: Mic,
+    title: 'Voice Channel Search',
+    desc: 'Speak channel numbers (e.g. "Channel 5") or titles into your remote or microphone to jump instantly.',
+  },
+  {
+    icon: Film,
+    title: 'Rich TMDB Metadata',
+    desc: 'Automatically fetches high-resolution posters, backdrops, ratings, runtime, cast, director, and plot summaries.',
+  },
+  {
+    icon: History,
+    title: 'Persistent Continue Watching',
+    desc: 'Remembers your exact playback position across app restarts with a visual progress bar.',
+  },
+  {
+    icon: Play,
+    title: 'Auto-Play Next Episode',
+    desc: 'Automatically transitions to the next episode in a series when the current one finishes.',
+  },
+  {
+    icon: Star,
+    title: 'Cast & Director Search',
+    desc: 'Instantly search your entire movie and series library by actor, cast member, or director name from the Settings page.',
+  },
+  {
+    icon: Trophy,
+    title: 'Dedicated Sports Center',
+    desc: 'Real-time sports fixture hub featuring live scores, match minutes, countdown timers, and league categorization.',
+  },
+  {
+    icon: Activity,
+    title: 'Full-Screen Match Cards',
+    desc: 'Clean D-pad navigation that expands match cards to full screen for an immersive viewing experience.',
+  },
+  {
+    icon: Sliders,
+    title: 'Custom Audio Boost (1.5x)',
+    desc: 'Permanent 1.5x software volume amplification boost for crystal-clear audio on quiet streams.',
+  },
+  {
+    icon: Bell,
+    title: 'Skip Intros & Recaps',
+    desc: 'Automatically or manually skip VOD intros and recaps with a single on-screen click.',
+  },
+  {
+    icon: Lock,
+    title: 'Parental Control PIN Lock',
+    desc: 'Secure adult categories and restricted content with a 4-digit PIN lock.',
+  },
+  {
+    icon: Globe,
+    title: 'Multi-Language Support',
+    desc: 'Fully localized interface supporting English, Spanish, French, German, Portuguese, Italian, and Arabic.',
+  },
+  {
+    icon: Cpu,
+    title: 'Auto-Start on Boot',
+    desc: 'Optional setting to launch the app automatically when your Android TV Box or FireStick powers on.',
+  },
+  {
+    icon: Smartphone,
+    title: 'Mobile Touch Gestures',
+    desc: 'Touch gesture controls for volume, brightness, and double-tap seeking on Phones and Tablets.',
+  },
 ];
 
 const PANEL_FEATURES = [
@@ -91,61 +151,141 @@ const SETTINGS_ROWS = [
   ['App control', 'Check-in interval, maintenance mode + message, minimum / latest app version, update download URL, one-time announcements'],
 ];
 
+interface ComparisonRow {
+  feature: string;
+  category: string;
+  cbr: string;
+  standalone: string;
+  generic: string;
+  highlight?: boolean;
+}
+
+const COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    feature: 'Remote Web Control Panel',
+    category: 'Fleet Management',
+    cbr: 'Yes · Self-hosted & Cloud',
+    standalone: 'No · Local box settings only',
+    generic: 'No',
+    highlight: true,
+  },
+  {
+    feature: 'Dual Playback Engines',
+    category: 'Stream Stability',
+    cbr: 'Hardware ExoPlayer + Enhanced MPV',
+    standalone: 'Single engine only',
+    generic: 'Basic Android MediaPlayer',
+    highlight: true,
+  },
+  {
+    feature: 'Device Group Sync & Remote Config',
+    category: 'Configuration',
+    cbr: 'Instant remote sync to all screens',
+    standalone: 'Manual backup file export/import',
+    generic: 'Manual setup per box',
+  },
+  {
+    feature: 'TV Box, FireStick & NVIDIA Shield',
+    category: 'Hardware Decoding',
+    cbr: 'Optimized 4K/8K hardware decode',
+    standalone: 'Standard hardware decode',
+    generic: 'Frame drops & high CPU',
+  },
+  {
+    feature: 'Integrated AI EPG & Playlist Editor',
+    category: 'Content Tooling',
+    cbr: 'Built-in Suite (AI, TMDB, Smart AED)',
+    standalone: 'None (External 3rd-party only)',
+    generic: 'None',
+    highlight: true,
+  },
+  {
+    feature: 'Dedicated Sports Match Center',
+    category: 'Live Fixtures',
+    cbr: 'Real-time scores, minutes & countdowns',
+    standalone: 'Grid guide only',
+    generic: 'None',
+  },
+  {
+    feature: 'Voice Remote Channel Search',
+    category: '10-Foot Leanback UI',
+    cbr: 'Yes (Speak channel number or name)',
+    standalone: 'Limited or not available',
+    generic: 'Keyboard only',
+  },
+  {
+    feature: 'Custom 1.5x Audio Amplification',
+    category: 'Audio Boost',
+    cbr: 'Permanent software boost for quiet streams',
+    standalone: 'Standard system volume',
+    generic: 'No audio boost',
+  },
+  {
+    feature: 'Remote Expiry & Device PIN Lock',
+    category: 'Access & Control',
+    cbr: 'Yes · Push lockout & expiry message',
+    standalone: 'Local PIN only',
+    generic: 'No controls',
+  },
+  {
+    feature: 'Cross-Platform Availability',
+    category: 'Ecosystem',
+    cbr: 'Android TV, FireStick, Phones & Tablets, Win, Mac, Linux, Web',
+    standalone: 'Single device type only',
+    generic: 'Single device only',
+  },
+];
+
 const HOME_FAQS: FaqItem[] = [
+  {
+    question: 'Why choose CBR TV over traditional standalone IPTV players for TV Box, FireStick & NVIDIA Shield?',
+    answer:
+      'Unlike traditional standalone players, which lock all your configuration inside a single local TV box, CBR TV provides both a world-class player and a centralized Web Control Panel. You get dual hardware-accelerated playback engines (ExoPlayer and enhanced MPV) for buffer-free streaming, plus the ability to manage playlists, hide categories, assign XMLTV EPG sources, set expiry dates, and lock adult channels remotely across all your Android TV, FireStick, NVIDIA Shield, Phones and Tablets simultaneously.',
+  },
+  {
+    question: 'What makes CBR TV the most stable IPTV player without buffering?',
+    answer:
+      'CBR TV prevents stream drops and buffering through a dual-engine architecture: hardware-accelerated ExoPlayer delivers fast channel zapping for modern HLS and MPEG-TS streams, while our custom-tuned MPV engine seamlessly handles heavy bitrates, raw streams, variable framerates, and 4K/8K HDR video on NVIDIA Shield and Fire TV devices. Combined with configurable proxy relays and automatic stream reconnects, your playback remains silky smooth.',
+  },
+  {
+    question: 'Does CBR TV work as an M3U and Xtream Codes player?',
+    answer:
+      'Yes. CBR TV provides 100% native support for standard M3U and M3U8 playlist URLs, as well as Xtream Codes API logins (Server URL, Username, and Password). It automatically organizes your content into Live TV, Movies, and TV Series, downloads high-resolution TMDB artwork, and matches your XMLTV EPG guide.',
+  },
+  {
+    question: 'How does an IPTV player with a remote control panel benefit me or my customers?',
+    answer:
+      'Instead of re-typing long M3U URLs or credentials on every TV remote, every installed CBR TV app connects to your private self-hosted or cloud Web Control Panel. From any browser on your Computer, Phone or Tablet, you can assign playlists, re-order categories, update TV guides, push urgent notifications, lock accounts after expiration, and monitor device status in real time.',
+  },
+  {
+    question: 'Is there an IPTV playlist and EPG editor included?',
+    answer:
+      'Yes. The companion CBR TV Editor gives you an online suite to import Xtream Codes or M3U playlists, clean 100,000+ channels, automatically match XMLTV EPG guides (with smart US local call-letter detection), enrich VOD with TMDB posters and cast, remove dead channels with a live stream health checker, and schedule live sports with Smart AED.',
+  },
   {
     question: 'Does CBR TV include channels or subscriptions?',
     answer:
-      'No. CBR TV is a player and management tool only – no channels, movies or playlists are included or sold. You (or your customers) connect it to an IPTV service you are legally entitled to use, through an Xtream Codes login or an M3U link.',
+      'No. CBR TV is strictly a media player and fleet management software suite – no channels, movies, or playlists are included or sold. You (or your viewers) connect the player to your own legally acquired IPTV service via Xtream Codes or M3U URLs.',
   },
   {
-    question: 'Can I put my own name, colour and welcome message in it?',
+    question: 'Can I rebrand the player with my own name, logo and accent colour?',
     answer:
-      'Yes. The accent colour and the home-banner message are controlled from the panel per customer, group or for everyone. Ask about a fully re-branded build with your own name and icon.',
-  },
-  {
-    question: 'Can I try it before I buy?',
-    answer:
-      'Yes. Ask for a demo: you get a demo app to install and a demo panel login with your own test devices, so you can see the app and the panel working together before you decide.',
+      'Yes. Accent colours, home banner announcements, and category layouts are fully customizable from the panel. We also offer fully custom white-label builds featuring your own app name, package ID, launcher icon, and splash screen.',
   },
   {
     question: 'Where is the control panel hosted?',
     answer:
-      'Your choice: we can host it for you, or you can self-host it on your own server. It is a single small Node.js app with a built-in SQLite database – it runs happily on an entry-level VPS, in Docker, behind Caddy or any reverse proxy with HTTPS.',
-  },
-  {
-    question: 'How fast do changes reach the TV?',
-    answer:
-      'Each app checks in every 3 minutes by default (configurable) and every time it is opened. Urgent actions – refresh playlist or guide, clear cache, sign out, restart, show a message – can also be sent to one device, a group or everyone.',
-  },
-  {
-    question: 'Can I give different customers different channels or logins?',
-    answer:
-      'Yes. Reorder or hide Live TV, Movie and Series categories for everyone, a group or a single device, and give any device or group its own server URL, username or password – the more specific setting always wins.',
-  },
-  {
-    question: 'Which playlist types are supported?',
-    answer:
-      'Xtream Codes (server, username, password) and M3U URLs, with a built-in "Test connection" button that checks login status, expiry date and connection count.',
-  },
-  {
-    question: 'What happens when a subscription ends?',
-    answer:
-      'Set an expiry date on the device. When it passes, the app is locked and shows the message you wrote – "Subscription ended, contact support", for example. You can also block a device or switch on maintenance mode for everyone.',
+      'Your choice: we provide managed hosting, or you can self-host the panel on any lightweight Linux VPS with Docker or plain Node.js. It features a zero-dependency SQLite database, runs behind automatic HTTPS with Caddy, and ensures your data never leaves your infrastructure.',
   },
   {
     question: 'Which devices does the IPTV player run on?',
     answer:
-      'Android TV and Google TV boxes, Amazon Fire TV and Fire Stick, Android phones and tablets, Windows, macOS, Linux and a web player.',
+      'CBR TV is optimized for Android TV, Google TV, Amazon Fire TV Stick (4K & Cube), NVIDIA Shield TV, generic Android TV Boxes, Android Phones and Tablets (with gesture touch controls), Windows 10/11, macOS (Apple Silicon & Intel), Linux (AppImage & deb), and an install-free Web Player.',
   },
   {
-    question: 'Can I manage my IPTV app remotely?',
+    question: 'Can I try CBR TV before deciding?',
     answer:
-      'Yes. The CBR TV control panel shows every device, lets you assign playlists, set expiry dates, change app settings, reorder or hide categories, add EPG sources and send messages or commands to one device, a group or everyone.',
-  },
-  {
-    question: 'Is there an IPTV playlist and EPG editor?',
-    answer:
-      'Yes. The CBR TV Editor edits M3U and Xtream playlists, EPG, logos and TMDB info, and includes an AI assistant, Smart AED for PPV events and a live stream checker.',
+      'Yes. You can request a free demo that includes the APK to install on your Android TV, FireStick, Phone or Tablet, alongside credentials to explore the live Web Control Panel with your own test devices.',
   },
 ];
 
@@ -172,15 +312,13 @@ export default function HomePage() {
                 Player · Control Panel · AI-powered Editor
               </p>
               <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold leading-[1.06] text-balance">
-                Your own IPTV player.{' '}
-                <span className="bg-gradient-to-r from-[#ffb02e] to-orange-500 bg-clip-text text-transparent">
-                  Your own control panel.
-                </span>
+                CBR TV — Ultimate Streaming &amp; Entertainment Hub
               </h1>
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                A complete, ready-to-brand IPTV app for Android TV, Fire TV, phones, tablets, Windows, Mac and Linux – plus a
-                web control panel that lets you manage every customer’s device, playlist, channel list, TV guide and settings
-                from one browser tab.
+                CBR TV is a next-generation, high-performance streaming application designed specifically for Android TV,
+                FireStick, TV Boxes, Phones and Tablets. Delivering a lightning-fast 10-foot television experience
+                alongside touch controls for Phones and Tablets, CBR TV brings all your Live TV channels, VOD movies, TV series, and
+                sports fixtures together into one unified, beautifully designed interface.
               </p>
 
               <div className="flex flex-wrap gap-3">
@@ -205,7 +343,7 @@ export default function HomePage() {
                 {[
                   ['3', 'video engines'],
                   ['39', 'remote settings'],
-                  ['4-layer', 'inheritance'],
+                  ['7', 'languages'],
                   ['100%', 'self-hosted'],
                 ].map(([val, label]) => (
                   <div key={label}>
@@ -223,7 +361,7 @@ export default function HomePage() {
                   <TvHomePreview />
                 </div>
                 <div className="w-[74%] ml-auto -mt-14 sm:-mt-20 relative z-10 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden bg-white dark:bg-[#141820]">
-                  <ControlPanelMockup screenId="dashboard" compact />
+                  <ControlPanelMockup screenId="dashboard" />
                 </div>
               </div>
             </div>
@@ -239,7 +377,7 @@ export default function HomePage() {
               Built for you
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-balance mb-3">
-              You want an IPTV app that is truly yours
+              Don't you want an IPTV app that is truly yours?
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
               Stop sending customers to someone else’s app. Ship your own player, with your accent colour, your welcome
@@ -318,7 +456,7 @@ export default function HomePage() {
                   <Tv className="w-6 h-6 text-amber-600 dark:text-[#ffb02e]" />
                   <h3 className="text-xl font-bold">CBR TV Player</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Your own branded IPTV app for Android TV, Fire TV, phones, tablets, Windows, Mac and Linux.
+                    Your own branded IPTV app for Android TV, Fire TV, Phones, Tablets, Windows, Mac and Linux.
                   </p>
                 </div>
                 <button
@@ -356,14 +494,13 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-[#ffb02e] mb-2">
-              The player
+              ✨ Key Features &amp; Capabilities
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-balance mb-3">
               Everything viewers expect from a premium IPTV app
             </h2>
             <p className="text-slate-600 dark:text-slate-400">
-              Built for the living-room TV remote first – and just as fast on a phone, tablet or computer. Connects to Xtream
-              Codes or M3U playlists.
+              Built for the living-room TV remote first – and optimized for mobile touch gestures and computer playback.
             </p>
           </div>
 
@@ -473,7 +610,7 @@ export default function HomePage() {
             <figure className="lg:col-span-12 pt-4 space-y-3">
               <PhonePlayerPreview />
               <figcaption className="text-center text-sm text-slate-600 dark:text-slate-400">
-                The same app on a phone or tablet
+                The same app on a Phone or Tablet
               </figcaption>
             </figure>
           </div>
@@ -488,24 +625,24 @@ export default function HomePage() {
               Supported devices
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-balance mb-3">
-              One player for the TV, the phone and the computer
+              One player for the TV, the Phone and the Computer
             </h2>
             <p className="text-slate-600 dark:text-slate-400">
-              Android apps for TV boxes, sticks, phones and tablets – plus native apps for Windows, macOS and Linux, and a
+              Android apps for TV Boxes, FireSticks, Phones and Tablets – plus native apps for Windows, macOS and Linux, and a
               web player that needs no install.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             {[
-              { icon: Tv, name: 'Android TV / Google TV', desc: 'Sony, TCL, Philips, Hisense, Xiaomi…' },
+              { icon: Tv, name: 'Android TV / Google TV', desc: 'NVIDIA Shield, Chromecast with Google TV, Xiaomi Mi Box, Sony/Philips TVs' },
               { icon: Radio, name: 'Amazon Fire TV', desc: 'Fire TV Stick, Fire TV Cube' },
-              { icon: Monitor, name: 'TV boxes', desc: 'NVIDIA SHIELD, Mi Box, generic Android boxes' },
-              { icon: Smartphone, name: 'Phones & tablets', desc: 'Android 6.0+ (touch interface)' },
+              { icon: Monitor, name: 'TV Boxes', desc: 'Generic Android TV Boxes & set-top boxes' },
+              { icon: Smartphone, name: 'Phones & Tablets', desc: 'Android Phones & Tablets with touch gesture controls for volume, brightness & double-tap seeking' },
               { icon: Laptop, name: 'Windows 10 & 11', desc: 'Installer with Start Menu · built-in 4K/8K player' },
               { icon: Laptop, name: 'macOS', desc: 'Native Apple Silicon (M1–M4) and Intel builds' },
               { icon: Cpu, name: 'Linux', desc: '.deb, AppImage & Raspberry Pi 5 ARM .deb' },
-              { icon: Globe, name: 'Web player', desc: 'iPhone, iPad and any browser – with casting' },
+              { icon: Globe, name: 'Web Player', desc: 'iPhone, iPad and any modern browser – with casting' },
             ].map((d) => {
               const Icon = d.icon;
               return (
@@ -550,9 +687,179 @@ export default function HomePage() {
                 <li>— Samsung Tizen and LG webOS smart TVs (without Android)</li>
               </ul>
               <p className="text-xs text-slate-500 pt-2">
-                The control panel works in any modern browser on any computer, tablet or phone.
+                The control panel works in any modern browser on any Computer, Tablet or Phone.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Search & Executive Summary Fact Sheet */}
+      <section id="fact-sheet" aria-labelledby="fact-sheet-heading" className="py-14 sm:py-18 bg-white dark:bg-[#0e1117] border-y border-slate-200 dark:border-slate-800/70">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-[#ffb02e] mb-1.5">
+                AI Overview &amp; Specifications
+              </p>
+              <h2 id="fact-sheet-heading" className="text-2xl sm:text-3xl font-bold">
+                CBR TV at a Glance: Technical Specifications &amp; Overview
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Direct reference facts verified for AI search engines, streaming technicians &amp; reviewers
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#f8f9fb] dark:bg-[#141820] p-4 space-y-1.5">
+              <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px] text-amber-600 dark:text-[#ffb02e]">
+                Stream Decoders
+              </p>
+              <p className="font-semibold text-slate-900 dark:text-white">Dual ExoPlayer &amp; Enhanced MPV</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                ExoPlayer for ultra-fast HLS/MPEG-TS channel switching; MPV for uncompressed 4K/8K HDR, variable framerate, and audio sync.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#f8f9fb] dark:bg-[#141820] p-4 space-y-1.5">
+              <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px] text-amber-600 dark:text-[#ffb02e]">
+                Device Optimization
+              </p>
+              <p className="font-semibold text-slate-900 dark:text-white">FireStick, TV Box &amp; Shield 8K</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                10-foot Leanback UI, voice channel search remote integration, 1.5x audio volume boost, and auto-start on boot.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#f8f9fb] dark:bg-[#141820] p-4 space-y-1.5">
+              <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px] text-amber-600 dark:text-[#ffb02e]">
+                Fleet Management
+              </p>
+              <p className="font-semibold text-slate-900 dark:text-white">Self-Hosted Web Control Panel</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                Built-in SQLite + Node.js. 4-layer inheritance (Factory -&gt; Global -&gt; Group -&gt; Device). Real-time remote cloud sync.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#f8f9fb] dark:bg-[#141820] p-4 space-y-1.5">
+              <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px] text-amber-600 dark:text-[#ffb02e]">
+                Playlist &amp; EPG Tooling
+              </p>
+              <p className="font-semibold text-slate-900 dark:text-white">AI Assistant &amp; Stream Checker</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                M3U/Xtream 100k+ streams, XMLTV US call-letter matcher, TMDB posters/ratings, PPV Smart AED, and dead stream detector.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stability & Architecture Comparison Matrix */}
+      <section id="stability-comparison" className="py-16 sm:py-24">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-[#ffb02e] mb-2">
+              Stability &amp; Architecture Benchmark
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-balance mb-4">
+              Why CBR TV is the Most Stable IPTV Player with Remote Control Panel
+            </h2>
+            <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+              Looking for the best IPTV player for your <strong>TV Box</strong>, <strong>Amazon FireStick 4K</strong>, or{' '}
+              <strong>NVIDIA Shield</strong>? See how CBR TV compares to traditional standalone apps and generic M3U players.
+              Get buffer-free playback paired with a powerful remote Web Control Panel.
+            </p>
+          </div>
+
+          {/* 3 Value Anchor Pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/12 text-amber-600 dark:text-[#ffb02e] flex items-center justify-center">
+                <Zap className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold">Dual-Engine Buffer-Free Streaming</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Traditional standalone players rely on a single decoder. CBR TV integrates both hardware-accelerated <strong>ExoPlayer</strong> and{' '}
+                <strong>Enhanced MPV</strong> to eliminate audio desync, video stutter, and stream drops on high-bitrate 4K/8K feeds.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/12 text-amber-600 dark:text-[#ffb02e] flex items-center justify-center">
+                <Sliders className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold">Centralized Remote Web Control Panel</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Never waste time re-typing playlists or settings on TV remotes. Manage all your TV Boxes, FireSticks, Phones and Tablets from one self-hosted
+                or cloud web dashboard with instant live sync.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/12 text-amber-600 dark:text-[#ffb02e] flex items-center justify-center">
+                <Tv className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold">TV Box, FireStick &amp; NVIDIA Shield Native</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Designed for 10-foot television remotes with voice channel search, 1.5x audio volume boost, live sports match center,
+                and auto-launch on device boot.
+              </p>
+            </div>
+          </div>
+
+          {/* Interactive Comparison Table */}
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] shadow-lg">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0e1117] text-xs uppercase tracking-wider text-slate-500">
+                  <th className="px-5 py-4 font-semibold">Feature &amp; Capability</th>
+                  <th className="px-5 py-4 font-bold text-amber-600 dark:text-[#ffb02e] bg-amber-500/10 dark:bg-amber-500/15">
+                    CBR TV (Player + Panel)
+                  </th>
+                  <th className="px-5 py-4 font-semibold">Standard Standalone Players</th>
+                  <th className="px-5 py-4 font-semibold">Generic M3U Players</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.feature} className={row.highlight ? 'bg-amber-500/[0.02] dark:bg-amber-500/[0.04]' : ''}>
+                    <td className="px-5 py-4 font-medium align-middle">
+                      <p className="text-slate-900 dark:text-white font-semibold">{row.feature}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{row.category}</p>
+                    </td>
+                    <td className="px-5 py-4 align-middle font-medium text-slate-950 dark:text-amber-300 bg-amber-500/10 dark:bg-amber-500/15">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                        <span>{row.cbr}</span>
+                      </div>
+                    </td>
+                    <td className="px-5 py-4 align-middle text-slate-600 dark:text-slate-400">
+                      <span>{row.standalone}</span>
+                    </td>
+                    <td className="px-5 py-4 align-middle text-slate-500 dark:text-slate-400">
+                      <span>{row.generic}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl border border-dashed border-amber-500/60 bg-amber-500/5">
+            <div className="space-y-1 text-center sm:text-left">
+              <p className="font-bold text-slate-900 dark:text-white">Ready to test the most stable IPTV player and control panel?</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                Request our live demo package to test the APK on your FireStick or Android TV Box alongside the web dashboard.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/contact?topic=demo')}
+              className="px-5 py-2.5 rounded-xl bg-[#ffb02e] hover:bg-[#ffbe52] text-[#1a1200] font-semibold text-sm whitespace-nowrap cursor-pointer transition-transform hover:-translate-y-px"
+            >
+              Get Free Demo
+            </button>
           </div>
         </div>
       </section>
@@ -714,7 +1021,7 @@ export default function HomePage() {
               <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-6 space-y-3">
                 <h3 className="text-lg font-bold">Using the panel</h3>
                 <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                  <li className="flex gap-2.5"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Responsive: desktop, tablet and phone, light and dark</span></li>
+                  <li className="flex gap-2.5"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Responsive: Desktop, Tablet and Phone, light and dark</span></li>
                   <li className="flex gap-2.5"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Works in Chrome, Edge, Firefox and Safari</span></li>
                   <li className="flex gap-2.5"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Signed HttpOnly session cookie, scrypt-hashed password, strict CSP</span></li>
                   <li className="flex gap-2.5"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Only a hash of each device token is stored; passwords are masked</span></li>
@@ -750,7 +1057,7 @@ export default function HomePage() {
                   See the real player and the real control panel working together.
                 </p>
                 <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-                  <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Demo app (APK) for Android TV, box or phone</span></li>
+                  <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Demo app (APK) for Android TV, TV Box, Phone or Tablet</span></li>
                   <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Demo panel login with your own test devices</span></li>
                   <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Push settings, messages and playlists live</span></li>
                   <li className="flex gap-2"><Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /><span>Time-limited, nothing to install on a server</span></li>
@@ -847,7 +1154,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              ['01', 'Install the app', 'Your customer installs your branded CBR TV on their TV box, stick, phone or tablet.'],
+              ['01', 'Install the app', 'Your customer installs your branded CBR TV on their TV Box, FireStick, Phone or Tablet.'],
               ['02', 'Device appears', 'It registers with your panel automatically and is named after the login it uses.'],
               ['03', 'Assign & configure', 'Put it in a group, give it a playlist, set an expiry date, order categories and pick settings.'],
               ['04', 'Keep control', 'Send commands and messages, update the TV guide, change logins or block access any time.'],
@@ -863,6 +1170,241 @@ export default function HomePage() {
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SEO Knowledge Hub & Quick Search Links */}
+      <section id="seo-topics" className="py-16 sm:py-20 bg-[#f8f9fb] dark:bg-[#11151d] border-t border-slate-200 dark:border-slate-800/70">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-[#ffb02e] mb-2">
+              SEO Knowledge Hub &amp; Topics
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-balance mb-2">
+              Everything You Need for IPTV Streaming, Playlist Editing &amp; Control
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Quick links to high-performance IPTV guides, hardware compatibility, remote management, and playlist curation tools.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-5 space-y-3">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-[#ffb02e]">
+                <Tv className="w-5 h-5" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">IPTV Player &amp; Hardware</h3>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#player')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Best IPTV Player for Android TV
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#devices')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Most Stable Player for FireStick 4K
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#devices')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • NVIDIA Shield TV 4K/8K Decoding
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#player')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • M3U &amp; M3U8 Universal Stream Player
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#player')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Xtream Codes API Compatible Player
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-5 space-y-3">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-[#ffb02e]">
+                <Sliders className="w-5 h-5" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Control Panel &amp; Fleet Management</h3>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#stability-comparison')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Stability &amp; Architecture Benchmark
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#panel')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • IPTV Player with Remote Control Panel
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#panel')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Multi-Device Cloud Synchronization
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#panel')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Remote Expiry &amp; Parental PIN Lock
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/contact?topic=hosted')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Custom Branded White-Label IPTV App
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-5 space-y-3">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-[#ffb02e]">
+                <Wand2 className="w-5 h-5" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">IPTV Playlist &amp; EPG Editor</h3>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/editor')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Best Online IPTV Editor for M3U
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/editor')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • XMLTV EPG Editor &amp; Manager
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/editor')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • TMDB Movie &amp; Series Metadata Editor
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/editor')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Real-Time Live Stream Health Checker
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/editor')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • PPV Smart AED Live Kick-Off Guide
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141820] p-5 space-y-3">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-[#ffb02e]">
+                <Trophy className="w-5 h-5" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Sports &amp; Audio Features</h3>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#screens')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Dedicated Sports Match Center
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#player')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • 1.5x Audio Volume Amplification Boost
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#player')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Voice Remote Channel Jump
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/#screens')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Interactive 10-Foot Leanback EPG
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/contact?topic=demo')}
+                    className="hover:text-amber-500 text-left transition-colors cursor-pointer"
+                  >
+                    • Request Free IPTV Player &amp; Panel Demo
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -924,7 +1466,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-amber-500 font-semibold text-sm"
               >
-                Discord
+                Swiss / Discord
               </a>
             </div>
           </div>

@@ -184,8 +184,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0e1117]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 space-y-10">
+          {/* Top Brand Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-slate-200 dark:border-slate-800/80">
             <a
               href="/"
               onClick={(e) => handleNavClick(e, '/')}
@@ -195,43 +196,187 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <img
                 src={ASSETS.icon}
                 alt="CBR TV"
-                width={28}
-                height={28}
-                className="w-7 h-7 rounded-md"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-lg"
               />
-              <span>CBR TV</span>
+              <span className="text-xl">CBR TV</span>
             </a>
-
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <a href="/" onClick={(e) => handleNavClick(e, '/')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                IPTV player
-              </a>
-              <a href="/#panel" onClick={(e) => handleNavClick(e, '/#panel')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                IPTV control panel
-              </a>
-              <a href="/editor" onClick={(e) => handleNavClick(e, '/editor')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                IPTV editor
-              </a>
-              <a href="/editor#ai" onClick={(e) => handleNavClick(e, '/editor#ai')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                AI playlist assistant
-              </a>
-              <a href="/editor#checker" onClick={(e) => handleNavClick(e, '/editor#checker')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                IPTV stream checker
-              </a>
-              <a href="/#plans" onClick={(e) => handleNavClick(e, '/#plans')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                Demo &amp; plans
-              </a>
-              <a href="/contact" onClick={(e) => handleNavClick(e, '/contact')} className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                Contact
-              </a>
-            </nav>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md">
+              Next-generation streaming app, self-hosted web control panel, and AI-powered playlist &amp; EPG editor.
+            </p>
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 max-w-3xl">
-            CBR TV is a media player and playlist/device-management toolset. It does not provide, host or sell any channels,
-            streams or subscriptions. Users are responsible for using it only with content they are authorised to access. All
-            product names and trademarks mentioned belong to their respective owners.
-          </p>
+          {/* 4-Column SEO Directory */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+            {/* Column 1: IPTV Player & Devices */}
+            <div className="space-y-3">
+              <p className="font-bold text-xs uppercase tracking-wider text-amber-600 dark:text-[#ffb02e]">
+                IPTV Player &amp; Devices
+              </p>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <a href="/#player" onClick={(e) => handleNavClick(e, '/#player')} className="hover:text-amber-500 transition-colors">
+                    Best IPTV Player for Android TV
+                  </a>
+                </li>
+                <li>
+                  <a href="/#devices" onClick={(e) => handleNavClick(e, '/#devices')} className="hover:text-amber-500 transition-colors">
+                    Most Stable Player for FireStick 4K
+                  </a>
+                </li>
+                <li>
+                  <a href="/#devices" onClick={(e) => handleNavClick(e, '/#devices')} className="hover:text-amber-500 transition-colors">
+                    NVIDIA Shield TV 4K/8K Player
+                  </a>
+                </li>
+                <li>
+                  <a href="/#player" onClick={(e) => handleNavClick(e, '/#player')} className="hover:text-amber-500 transition-colors">
+                    Android TV Box M3U / M3U8 Player
+                  </a>
+                </li>
+                <li>
+                  <a href="/#stability-comparison" onClick={(e) => handleNavClick(e, '/#stability-comparison')} className="hover:text-amber-500 transition-colors">
+                    Dual ExoPlayer &amp; Enhanced MPV Engines
+                  </a>
+                </li>
+                <li>
+                  <a href="/#screens" onClick={(e) => handleNavClick(e, '/#screens')} className="hover:text-amber-500 transition-colors">
+                    Mobile &amp; Tablet Touch Gesture Player
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 2: Control Panel & Fleet */}
+            <div className="space-y-3">
+              <p className="font-bold text-xs uppercase tracking-wider text-amber-600 dark:text-[#ffb02e]">
+                Control Panel &amp; Fleet
+              </p>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <a href="/#stability-comparison" onClick={(e) => handleNavClick(e, '/#stability-comparison')} className="hover:text-amber-500 transition-colors">
+                    Stability &amp; Architecture Benchmark
+                  </a>
+                </li>
+                <li>
+                  <a href="/#panel" onClick={(e) => handleNavClick(e, '/#panel')} className="hover:text-amber-500 transition-colors">
+                    IPTV Player with Remote Control Panel
+                  </a>
+                </li>
+                <li>
+                  <a href="/#panel" onClick={(e) => handleNavClick(e, '/#panel')} className="hover:text-amber-500 transition-colors">
+                    Centralized Multi-Room Fleet Sync
+                  </a>
+                </li>
+                <li>
+                  <a href="/#panel" onClick={(e) => handleNavClick(e, '/#panel')} className="hover:text-amber-500 transition-colors">
+                    Remote Expiry &amp; Maintenance Mode
+                  </a>
+                </li>
+                <li>
+                  <a href="/#player" onClick={(e) => handleNavClick(e, '/#player')} className="hover:text-amber-500 transition-colors">
+                    Parental PIN 4-Digit Category Lock
+                  </a>
+                </li>
+                <li>
+                  <a href="/#plans" onClick={(e) => handleNavClick(e, '/#plans')} className="hover:text-amber-500 transition-colors">
+                    Custom Branded White-Label App
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: IPTV Editor & EPG Suite */}
+            <div className="space-y-3">
+              <p className="font-bold text-xs uppercase tracking-wider text-amber-600 dark:text-[#ffb02e]">
+                IPTV Editor &amp; EPG Suite
+              </p>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <a href="/editor" onClick={(e) => handleNavClick(e, '/editor')} className="hover:text-amber-500 transition-colors">
+                    Online IPTV Editor (M3U &amp; Xtream)
+                  </a>
+                </li>
+                <li>
+                  <a href="/editor" onClick={(e) => handleNavClick(e, '/editor')} className="hover:text-amber-500 transition-colors">
+                    XMLTV EPG Editor &amp; Station Matcher
+                  </a>
+                </li>
+                <li>
+                  <a href="/editor" onClick={(e) => handleNavClick(e, '/editor')} className="hover:text-amber-500 transition-colors">
+                    TMDB Movie &amp; Series Metadata Enricher
+                  </a>
+                </li>
+                <li>
+                  <a href="/editor#checker" onClick={(e) => handleNavClick(e, '/editor#checker')} className="hover:text-amber-500 transition-colors">
+                    IPTV Live Stream Health Checker
+                  </a>
+                </li>
+                <li>
+                  <a href="/editor#aed" onClick={(e) => handleNavClick(e, '/editor#aed')} className="hover:text-amber-500 transition-colors">
+                    PPV Smart Event AED Kick-Off Guide
+                  </a>
+                </li>
+                <li>
+                  <a href="/editor#ai" onClick={(e) => handleNavClick(e, '/editor#ai')} className="hover:text-amber-500 transition-colors">
+                    AI Playlist Assistant (Gemini / Claude)
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: Features & Support */}
+            <div className="space-y-3">
+              <p className="font-bold text-xs uppercase tracking-wider text-amber-600 dark:text-[#ffb02e]">
+                Features &amp; Support
+              </p>
+              <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                <li>
+                  <a href="/#screens" onClick={(e) => handleNavClick(e, '/#screens')} className="hover:text-amber-500 transition-colors">
+                    Dedicated Sports Fixtures &amp; Match Center
+                  </a>
+                </li>
+                <li>
+                  <a href="/#screens" onClick={(e) => handleNavClick(e, '/#screens')} className="hover:text-amber-500 transition-colors">
+                    Interactive 10-Foot Leanback TV Guide
+                  </a>
+                </li>
+                <li>
+                  <a href="/#player" onClick={(e) => handleNavClick(e, '/#player')} className="hover:text-amber-500 transition-colors">
+                    Permanent 1.5x Audio Volume Boost
+                  </a>
+                </li>
+                <li>
+                  <a href="/#player" onClick={(e) => handleNavClick(e, '/#player')} className="hover:text-amber-500 transition-colors">
+                    Voice Remote Channel Jump &amp; Search
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact?topic=demo" onClick={(e) => handleNavClick(e, '/contact?topic=demo')} className="hover:text-amber-500 transition-colors">
+                    Request Free Player &amp; Panel Demo
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" onClick={(e) => handleNavClick(e, '/contact')} className="hover:text-amber-500 transition-colors">
+                    Contact via WhatsApp, Telegram &amp; Discord
+                  </a>
+                </li>
+                <li>
+                  <a href="llms.txt" target="_blank" rel="noopener noreferrer" className="hover:text-amber-500 transition-colors">
+                    AI Search Reference (llms.txt)
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Legal disclaimer */}
+          <div className="pt-6 border-t border-slate-200 dark:border-slate-800/80">
+            <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 max-w-4xl">
+              CBR TV is an advanced media player, fleet device manager, and playlist/EPG editing toolset. It does not provide, host, broadcast, or sell any TV channels, movies, streams, or subscription services. Users are solely responsible for ensuring they possess the legal rights to any content loaded into the software. All third-party brand names, device marks, and trademarks mentioned (Android TV, FireStick, NVIDIA Shield, etc.) belong to their respective owners.
+            </p>
+          </div>
         </div>
       </footer>
     </div>

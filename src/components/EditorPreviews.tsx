@@ -89,7 +89,7 @@ export const EDITOR_TABS: EditorTabInfo[] = [
     bullets: [
       'Edit episodes – name, URL and more',
       'Browse seasons – easy to navigate',
-      'TiviMate & Xtream ready – episodes output correctly',
+      'Universal Xtream & M3U ready – episodes output correctly',
       'Covers and TMDB – same tools as movies',
     ],
   },
